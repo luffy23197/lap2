@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai3</title>
+</head>
+<body>
+<pre id="out"></pre>
+<script>
+    const h = 5;
+    let s = "";
+    for (let i = 1; i <= h; i++) {
+        for (let j = 1; j <= h; j++) {
+            if (j <= i) s += "* ";
+            else s += "  ";
+        }
+        s += "\n";
+    }
+    s += "\n";
+    for (let i = 1; i <= h; i++) {
+        for (let j = 1; j <= h; j++) {
+            if (j <= h - i + 1) s += "* ";
+            else s += "  ";
+        }
+        s += "\n";
+    }
+    s += "\n";
+    for (let i = 1; i <= h; i++) {
+        for (let j = 1; j <= h; j++) {
+            if (j >= h - i + 1) s += "* ";
+            else s += "  ";
+        }
+        s += "\n";
+    }
+    s += "\n";
+    for (let i = 1; i <= h; i++) {
+        for (let j = 1; j <= h; j++) {
+            if (j >= i) s += "* ";
+            else s += "  ";
+        }
+        s += "\n";
+    }
+    document.getElementById("out").textContent = s;
+</script>
+</body>
+</html>

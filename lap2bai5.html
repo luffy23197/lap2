@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai5</title>
+</head>
+<body>
+<pre id="out"></pre>
+<h3>Tính lãi ngân hàng (lãi mẹ đẻ lãi con)</h3>
+<div class="box">
+    <label>Số tiền ban đầu (VND):</label><br>
+    <input type="number" id="goc" min="0" value="10000000"><br>
+    <label>Số tháng vay:</label><br>
+    <input type="number" id="thang" min="0" value="12"><br>
+    <label>Lãi suất hàng tháng (%):</label><br>
+    <input type="number" id="laisuat" step="0.01" min="0" value="0.7"><br>
+    <button onclick="tinh()">Tính</button>
+</div>
+<h4>Kết quả</h4>
+<div id="kq"></div>
+<script>
+    function dinhDangVND(x) {
+        return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(x);
+    }
+    function tinh() {
+        const P = Number(document.getElementById('goc').value);
+        const n = Number(document.getElementById('thang').value);
+        const r = Number(document.getElementById('laisuat').value) / 100;
+        if (!(P >= 0 && Number.isFinite(P) && n >= 0 && Number.isFinite(n) && r >= 0 && Number.isFinite(r))) {
+            document.getElementById('kq').textContent = 'Vui lòng nhập số hợp lệ.';
+            return;
+        }
+        const A = P * Math.pow(1 + r, n);
+        const L = A - P;
+        document.getElementById('kq').innerHTML =
+            `Tiền gốc: <b>${dinhDangVND(P)}</b><br>` +
+            `Số tháng: <b>${n}</b><br>` +
+            `Lãi suất/tháng: <b>${(r * 100).toFixed(2)}%</b><br><br>` +
+            `Tổng lãi: <b>${dinhDangVND(L)}</b><br>` +
+            `Số tiền cuối kỳ: <b>${dinhDangVND(A)}</b>`;
+    }
+</script>
+</body>
+</html>

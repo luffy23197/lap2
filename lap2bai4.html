@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai4</title>
+</head>
+<body>
+<pre id="out"></pre>
+<script>
+    const h = 6;
+    const w = 16;
+    let s = "";
+    for (let i = 1; i <= h; i++) {
+        if (i === 1 || i === h) {
+            s += ("* ").repeat(w) + "\n";
+        } else {
+            s += "* " + "  ".repeat(w - 2) + "* " + "\n";
+        }
+    }
+    document.getElementById("out").textContent = s;
+</script>
+</body>
+</html>
